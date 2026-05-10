@@ -1,7 +1,14 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { ArrowRight, BookOpen, Users, Award } from "lucide-react"
+import { useCallback } from "react"
 
 export function Hero() {
+  const scrollToCourses = useCallback(() => {
+    const el = document.getElementById("courses")
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" })
+  }, [])
   return (
     <section className="relative min-h-screen flex items-center pt-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 lg:py-32">
@@ -27,7 +34,7 @@ export function Hero() {
                 Тегін кеңес алу
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button variant="outline" size="lg" className="text-base">
+              <Button variant="outline" size="lg" className="text-base" onClick={scrollToCourses}>
                 Курстарды көру
               </Button>
             </div>
